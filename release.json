@@ -1,0 +1,39 @@
+{
+  "identifier": "PowerPlanner",
+  "name": "Power Planner",
+  "version": "1.1.0",
+  "author": "belpyro",
+  "license": "MIT",
+  "ksp_version": "1.12.5",
+  "abstract": "Plan spacecraft electricity consumption, generation, eclipse intervals and battery capacity.",
+  "description": "Plan spacecraft electricity consumption, generation, eclipse intervals and battery capacity. Tested with KSP 1.12.5.",
+  "tags": [
+    "plugin",
+    "editor",
+    "information"
+  ],
+  "plugins": [
+    "PowerPlanner.dll"
+  ],
+  "resources": [
+    "PowerPlanner.version"
+  ],
+  "documents": [
+    "README.md",
+    "LICENSE"
+  ],
+  "suggests": [
+    {
+      "name": "RP-1"
+    },
+    {
+      "name": "RealAntennas"
+    },
+    {
+      "name": "Kerbalism"
+    },
+    {
+      "name": "ROSolar"
+    }
+  ]
+}
