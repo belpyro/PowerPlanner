@@ -1,63 +1,64 @@
-# Энергопланировщик для KSP 1.12.5 / RP‑1
+# Power Planner for KSP 1.12.5 / RP-1
 
-В VAB и SPH откройте кнопку с зелёной батареей. «Сводка» показывает баланс и
-график заряда, «Потребители» — мощность и расписание отдельных модулей,
-«Сравнение» — выбранные конфигурации на общей орбите. При выборе ветки после
-отделения расход и аккумуляторы берутся с деталей, входящих в эту ветку.
+Open the green battery button in the VAB or SPH. **Summary** shows the power
+balance and charge graph, **Consumers** shows the power and schedule of individual
+modules, and **Comparison** displays selected configurations on the same orbit.
+When selecting a branch after separation, consumption and batteries are taken
+from the parts belonging to that branch.
 
-- В сводке можно быстро настроить авионику RP‑1, передачу RealAntennas и
-  эксперимент Kerbalism. На вкладке «Потребители» и в ручном вводе доступны
-  все установленные модули. Пустое поле мощности использует значение детали.
-- Рекомендация по батарее показывает целевую ёмкость процедурной авионики
-  в кДж с учётом остальных доступных аккумуляторов. Для нескольких блоков
-  это суммарная ёмкость. Окно показывает минимум для тени при полном заряде
-  и минимум для повторяющихся витков. При дефиците выработки второй минимум
-  предполагает указанную прибавку мощности на свету.
-- В быстром сценарии тень проходит через апоцентр. В режиме «Ориентация и дата»
-  начало витка приходится на перицентр в заданную дату. При горизонте больше
-  одного витка расписание и геометрия первого витка повторяются.
-- Мощность ROSolar берётся с выбранной конфигурации панели. В расчёте
-  используется геометрическая тень центрального тела, поправка на расстояние
-  до Солнца и введённый процент освещённости панелей. Предполагается
-  раскрытие панелей. Взаимное затенение деталей и износ можно учесть через
-  этот процент.
-- Расписание передачи предполагает доступный радиоканал. Условия
-  эксперимента выводятся рядом с его названием. Расписание задаётся вручную.
-  Ресурсы для процессов, срок работы топливных элементов и расход
-  терморегуляции экипажа задаются вручную.
-- Расчёт разделения поддерживает штатные разделители, включённые в ступень
-  стыковочные узлы и стартовые опоры. Разделение по группам действий и
-  геометрические связи вне дерева деталей требуют отдельного сценария.
-- Настройки расчёта хранятся в текущем сеансе редактора.
+- The summary provides quick setup for RP-1 avionics, RealAntennas transmission
+  and a Kerbalism experiment. All installed modules are available on the
+  Consumers tab and through manual input. An empty power field uses the part's
+  own value.
+- The battery recommendation gives the target procedural avionics capacity in
+  kJ, accounting for other available batteries. For multiple avionics units,
+  this is their combined capacity. The window shows the minimum for eclipse
+  starting at full charge and the minimum for repeated orbits. If generation
+  is insufficient, the latter assumes the indicated additional sunlight power.
+- In the quick scenario, eclipse passes through apoapsis. In **Orientation and
+  date** mode, the orbit starts at periapsis on the selected date. For a planning
+  horizon longer than one orbit, the first orbit's schedule and geometry repeat.
+- ROSolar power comes from the selected panel configuration. The calculation
+  uses the central body's geometric shadow, a Sun-distance correction and the
+  entered panel illumination percentage. Panels are assumed to be deployed.
+  Mutual part shading and degradation can be represented through that percentage.
+- The transmission schedule assumes an available radio link. Experiment
+  conditions are displayed beside the experiment name. Schedules are entered
+  manually. Process resources, fuel-cell operating duration and crew thermal
+  control consumption are also specified manually.
+- Separation calculations support stock decouplers, staged docking ports and
+  launch clamps. Action-group separation and geometric connections outside the
+  part tree require a separate scenario.
+- Calculation settings are stored for the current editor session.
 
-Сборка с Mono и API игры:
+Build with Mono and the game API:
 
 ```sh
 python3 build.py --ksp-root /path/to/KSP
 ```
 
-Скрипт проверяет расчёт мощности, заряд, расписание и разделение ступеней,
-затем собирает DLL в `dist/GameData/PowerPlanner/Plugins`.
+The script checks power, charge, schedules and stage separation, then builds the
+DLL into `dist/GameData/PowerPlanner/Plugins`.
 
-## Пакет релиза и метаданные CKAN
+## Release packages and CKAN metadata
 
-`release.json` задаёт версию 1.1.0, совместимость с KSP 1.12.5, зависимости
-и точный список файлов пакета. После успешной сборки автоматически запускается
-`scripts/package.py`. Результат:
+`release.json` defines version 1.1.0, KSP 1.12.5 compatibility, dependencies
+and the exact list of packaged files. A successful build automatically runs
+`scripts/package.py`. Its outputs are:
 
 - `dist/PowerPlanner-1.1.0.zip`
 - `dist/PowerPlanner-1.1.0.zip.sha256`
 - `dist/PowerPlanner-1.1.0.ckan`
 - `dist/PowerPlanner.version`
 
-CKAN устанавливает только каталог `GameData/PowerPlanner` из ZIP. В него входят
-собственные DLL, ресурсы, файл версии, README и лицензия MIT. Библиотеки игры
-и сторонних модов, рабочие настройки, сохранения и резервные копии исключены.
-`NetKAN/PowerPlanner.netkan` подготовлен для GitHub Releases; наличие этого
-файла само по себе не добавляет мод в общий каталог CKAN. Ссылки метаданных
-рассчитаны на тег `v1.1.0` и станут доступны после публикации релиза.
+CKAN installs only `GameData/PowerPlanner` from the ZIP. It contains this mod's DLLs,
+resources, version file, README and MIT license. Game and third-party mod
+libraries, working settings, saves and backups are excluded.
+`NetKAN/PowerPlanner.netkan` is prepared for GitHub Releases; its presence alone
+does not add the mod to the public CKAN catalog. Metadata URLs use the
+`v1.1.0` release tag and are available once that release is published.
 
-После изменения `release.json` обновите исходные метаданные перед сборкой:
+After changing `release.json`, synchronize source metadata before building:
 
 ```sh
 python3 scripts/package.py --sync-metadata
@@ -65,29 +66,29 @@ python3 scripts/package.py --sync-metadata
 
 ## CI/CD
 
-`.github/workflows/ci.yml` запускается при push, pull request и вручную.
-Среда — GitHub-hosted Ubuntu 24.04, Python 3.12 и Mono/.NET Framework 4.8.
-Официальные Actions закреплены по проверенным SHA коммитов. Публичные API
-KSP, зависимости модов и схемы CKAN закреплены по SHA-256 в `ci.json`.
-Приватные DLL игры и персональный токен для сборки не требуются.
+`.github/workflows/ci.yml` runs on pushes, pull requests and manual workflow
+runs. It uses GitHub-hosted Ubuntu 24.04, Python 3.12 and Mono/.NET Framework
+4.8 references. Official Actions are pinned to verified commit SHAs. Public KSP
+API archives, mod dependencies and CKAN schemas are pinned by SHA-256 in `ci.json`.
+No private game DLLs or personal access token are required for the build.
 
-Для локального повторения установите Mono (`mcs`, `mono`, `monodis`) и выполните:
+To run the same pipeline locally, install Mono (`mcs`, `mono`, `monodis`) and run:
 
 ```sh
 python3 -m pip install -r requirements-ci.txt
 python3 scripts/ci.py check
 ```
 
-Пайплайн заново создаёт `dist/`, запускает доступные без настоящей игры
-проверки, валидирует метаданные и состав ZIP, записывает `dist/ci-report.json`.
-В отчёте отдельно перечислены интеграционные проверки, требующие настоящих
-KSP/Unity. Артефакт Actions содержит ZIP, SHA-256, `.ckan`, `.version` и отчёт.
+The pipeline recreates `dist/`, runs checks that do not require a live game,
+validates metadata and ZIP contents, and writes `dist/ci-report.json`. The report
+separately lists integration checks that require real KSP/Unity. The Actions
+artifact contains the ZIP, SHA-256 file, `.ckan`, `.version` and report.
 
-Для выпуска обновите версию в `release.json` и атрибутах сборки, выполните
-`python3 scripts/package.py --sync-metadata`, сохраните изменения коммитом
-и отправьте соответствующий тег `vX.Y.Z`. Тег должен точно совпадать с версией
-в манифесте. Публикация разрешена только после успешной сборки по push тега
-в соответствующий репозиторий `belpyro`; PR, форки и ручная проверка не публикуют
-релиз. Сначала создаётся draft, затем проверяются хеши всех загруженных файлов,
-и только после этого релиз становится публичным. Повторный запуск может
-восстановить draft, но не заменяет файлы существующего публичного релиза.
+To release, update `release.json` and assembly versions, synchronize metadata
+with `python3 scripts/package.py --sync-metadata`, commit the changes and push
+a matching `vX.Y.Z` tag. The tag must exactly match the manifest version.
+Publication requires a successful build triggered by a tag push to this mod's
+`belpyro` repository; PRs, forks and manual checks do not publish releases.
+A draft is created first, all uploaded file hashes are checked, and only then
+is the release made public. Retries may repair a draft but never replace files
+in an existing public release.
